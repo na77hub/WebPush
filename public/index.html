@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<body>
+  <button id="subscribe">通知を許可</button>
+  <button id="send">送信</button>
+
+  <script>
+    const publicKey = "BPnEu4r3HZpksBsB6KldVfKq6RhkqVUrj-XM6VfSjhcPjb6RCP59I7fPsHCA6-8TC96b11J_vok4SDu_aAWvTHc";
+
+    // ★ 必須：公開鍵を Uint8Array に変換する関数
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding)
+        .replace(/-/g, '+')
+        .replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
+    }
+
+    document.getElementById("subscribe").onclick = async () => {
+      const reg = await navigator.serviceWorker.register("/service-worker.js");
+
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey) // ← これが必須
+      });
+
+      await fetch("/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sub)
+      });
+
+      alert("通知の購読が完了しました");
+    };
+
+    document.getElementById("send").onclick = () => {
+      fetch("/send", { method: "POST" });
+    };
+  </script>
+</body>
+</html>

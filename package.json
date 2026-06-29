@@ -1,0 +1,27 @@
+{
+  "name": "webpush",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/na77hub/WebPush.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/na77hub/WebPush/issues"
+  },
+  "homepage": "https://github.com/na77hub/WebPush#readme",
+  "description": "",
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "express": "^5.2.1",
+    "https-proxy-agent": "^9.1.0",
+    "web-push": "^3.6.7"
+  }
+}
